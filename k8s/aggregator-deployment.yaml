@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-aggregator
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: product-aggregator
+  template:
+    metadata:
+      labels:
+        app: product-aggregator
+    spec:
+      containers:
+      - name: product-aggregator
+        image: my-registry/product-aggregator:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 4001
+        env:
+        - name: REDIS_URL
+          value: "redis://redis-service:6379"
+        resources:
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-aggregator-service
+spec:
+  type: ClusterIP
+  selector:
+    app: product-aggregator
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 4001
