@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+}
+
+body {
+  background-color: #020617;
+  color: #fff;
+}
